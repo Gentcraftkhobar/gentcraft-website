@@ -82,6 +82,9 @@
     observe();
   }
   function renderOffers() {
+    const none = !DATA.offers.length;
+    $('#offers').hidden = none; $$('a[href="#offers"]').forEach(a => { (a.closest('li') || a).hidden = none; });
+    if (none) return;
     $('#offersGrid').innerHTML = DATA.offers.map((o, i) => `
       <article class="offer reveal ${i === 0 ? 'offer-lg' : ''}" style="--bg:url('${esc(o.image)}')">
         <div class="offer-inner">
@@ -100,12 +103,14 @@
     observe();
   }
   function renderTeam() {
+    if (!$('#teamGrid')) return;
     $('#teamGrid').innerHTML = DATA.barbers.map(b => `
       <article class="barber reveal"><div class="barber-img"><img loading="lazy" src="${esc(b.photo)}" alt="${esc(L(b, 'name'))}" width="360" height="440"></div>
       <h3>${esc(L(b, 'name'))}</h3><p>${esc(L(b, 'title'))}</p><button class="link-btn" data-barber="${b.id}">${t('bookThis')} →</button></article>`).join('');
     observe();
   }
   function renderReviews() {
+    if (!$('#reviewsGrid')) return;
     $('#reviewsGrid').innerHTML = t('reviews').map(r => `
       <blockquote class="review reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“${esc(r.t)}”</p><cite><span class="avatar">${esc(r.n[0])}</span>${esc(r.n)}</cite></blockquote>`).join('');
     observe();
