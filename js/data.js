@@ -11,7 +11,7 @@
 const img = (id, w = 900) => (/^(https?:)?\/\//.test(id) || id.startsWith('img/')) ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 window.SITE = {
-  settings: { salon_name: 'Gent Craft Salon', salon_name_ar: 'صالون جنت كرافت', phone: '+966 50 000 0000', whatsapp: '966500000000', instagram: 'gentcraftsalon',
+  settings: { salon_name: 'Gent Craft Salon', salon_name_ar: 'صالون جنت كرافت', phone: '+966 56 735 4237', whatsapp: '966567354237', instagram: 'gentcraftsalon',
     address_en: 'Al Khobar, Eastern Province, Saudi Arabia', address_ar: 'الخبر، المنطقة الشرقية، المملكة العربية السعودية',
     map_query: 'Al Khobar, Saudi Arabia', hours_en: 'Sat – Thu: 10:00 AM – 11:30 PM\nFriday: 2:00 PM – 11:30 PM', hours_ar: 'السبت – الخميس: ١٠:٠٠ ص – ١١:٣٠ م\nالجمعة: ٢:٠٠ م – ١١:٣٠ م', slot_minutes: '30', email: 'info@gentcraft.site' },
   services: [
