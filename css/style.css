@@ -79,8 +79,8 @@ html[lang="ar"] .brand-text small { letter-spacing: 0; font-size: .8rem; }
 
 /* Hero */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 2rem) 0 4rem; overflow: hidden; }
-.hero-bg { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.88) 0%, rgba(11,11,12,.55) 50%, rgba(11,11,12,.15) 100%), url('../img/gent%20craft%20pic.jpeg') center 8%/cover no-repeat, radial-gradient(ellipse at 70% 40%, #2a2215, var(--black) 70%); animation: heroZoom 18s ease-out both; }
-html[dir="rtl"] .hero-bg { background: linear-gradient(270deg, rgba(11,11,12,.88) 0%, rgba(11,11,12,.55) 50%, rgba(11,11,12,.15) 100%), url('../img/gent%20craft%20pic.jpeg') center 8%/cover no-repeat, radial-gradient(ellipse at 30% 40%, #2a2215, var(--black) 70%); }
+.hero-bg { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.88) 0%, rgba(11,11,12,.55) 50%, rgba(11,11,12,.15) 100%), url('../img/gent%20craft%20pic.jpeg') right center/contain no-repeat, radial-gradient(ellipse at 70% 40%, #2a2215, var(--black) 70%); animation: heroZoom 18s ease-out both; }
+html[dir="rtl"] .hero-bg { background: linear-gradient(270deg, rgba(11,11,12,.88) 0%, rgba(11,11,12,.55) 50%, rgba(11,11,12,.15) 100%), url('../img/gent%20craft%20pic.jpeg') left center/contain no-repeat, radial-gradient(ellipse at 30% 40%, #2a2215, var(--black) 70%); }
 .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, var(--black)); }
 @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 .hero-inner { position: relative; z-index: 1; max-width: 1200px; }
@@ -330,3 +330,5 @@ textarea { resize: vertical; min-height: 84px; }
 .offer-price { white-space: nowrap; font-size: clamp(1.3rem, 2vw, 1.7rem); }
 @media (max-width: 900px) { .offers-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .offers-grid { grid-template-columns: 1fr; } .offer:nth-child(4):last-child, .offer-lg { grid-column: auto; } .offer-foot { flex-wrap: wrap; } }
+/* Phones & tablets: shop photo fills the banner */
+@media (max-width: 900px) { .hero-bg, html[dir="rtl"] .hero-bg { background-size: auto, cover, auto; background-position: 0 0, center 8%, 0 0; } }
