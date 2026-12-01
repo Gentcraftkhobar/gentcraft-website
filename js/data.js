@@ -12,8 +12,8 @@ const img = (id, w = 900) => (/^(https?:)?\/\//.test(id) || id.startsWith('img/'
 
 window.SITE = {
   settings: { salon_name: 'Gent Craft Salon', salon_name_ar: 'صالون جنت كرافت', phone: '+966 50 000 0000', whatsapp: '966500000000', instagram: 'gentcraftsalon',
-    address_en: 'King Saud Street, Al Faisaliyah District, Dammam, Saudi Arabia', address_ar: 'شارع الملك سعود، حي الفيصلية، الدمام، المملكة العربية السعودية',
-    map_query: 'Dammam, Saudi Arabia', hours_en: 'Sat – Thu: 10:00 AM – 11:30 PM\nFriday: 2:00 PM – 11:30 PM', hours_ar: 'السبت – الخميس: ١٠:٠٠ ص – ١١:٣٠ م\nالجمعة: ٢:٠٠ م – ١١:٣٠ م', slot_minutes: '30', email: 'info@gentcraft.site' },
+    address_en: 'Al Khobar, Eastern Province, Saudi Arabia', address_ar: 'الخبر، المنطقة الشرقية، المملكة العربية السعودية',
+    map_query: 'Al Khobar, Saudi Arabia', hours_en: 'Sat – Thu: 10:00 AM – 11:30 PM\nFriday: 2:00 PM – 11:30 PM', hours_ar: 'السبت – الخميس: ١٠:٠٠ ص – ١١:٣٠ م\nالجمعة: ٢:٠٠ م – ١١:٣٠ م', slot_minutes: '30', email: 'info@gentcraft.site' },
   services: [
     [1, "Men's Haircut", 'قص شعر رجالي', 'Precision cut tailored to your face shape, finished with a hot-towel neck shave.', 'قصة دقيقة تناسب شكل وجهك، مع تنظيف الرقبة بالمنشفة الساخنة.', 60, 30, 'photo-1503951914875-452162b0f3f1'],
     [2, 'Hair Styling', 'تصفيف الشعر', 'Blow-dry and styling with premium pomades, clays or wax for any occasion.', 'تجفيف وتصفيف بمنتجات فاخرة لكل المناسبات.', 40, 20, 'photo-1622286342621-4bd786c2447c'],
