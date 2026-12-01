@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gentcraft.site/sitemap.xml
