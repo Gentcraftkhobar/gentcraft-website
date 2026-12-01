@@ -58,7 +58,7 @@
     $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
     $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     $$('[data-lang]').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    document.title = lang === 'ar' ? `${S('salon_name_ar') || 'صالون جنت كرافت'} | صالون حلاقة رجالي فاخر في الدمام` : `${S('salon_name')} | Premium Men's Barber Shop in Dammam`;
+    document.title = lang === 'ar' ? `${S('salon_name_ar') || 'صالون جنت كرافت'} | صالون حلاقة رجالي فاخر في الخبر` : `${S('salon_name')} | Premium Men's Barber Shop in Al Khobar`;
     store.set('gc_lang', lang);
     renderAll();
   }
