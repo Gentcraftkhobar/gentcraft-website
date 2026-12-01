@@ -74,7 +74,7 @@
       <article class="svc reveal">
         <div class="svc-img"><img loading="lazy" src="${esc(s.image)}" alt="${esc(L(s, 'name'))}" width="400" height="280"></div>
         <div class="svc-body">
-          <div class="svc-top"><h3>${esc(L(s, 'name'))}</h3><span class="price">${esc(price(s.price))}</span></div>
+          <div class="svc-top"><h3>${esc(L(s, 'name'))}</h3></div>
           <p>${esc(L(s, 'desc'))}</p>
           <div class="svc-foot"><span class="dur">◷ ${s.duration} ${t('min')}</span><button class="link-btn" data-book="${s.id}">${t('bookThis')} →</button></div>
         </div>
@@ -135,7 +135,7 @@
 
   // ---------- booking ----------
   function renderBookingSelects() {
-    $('#bService').innerHTML = `<option value="">${t('chooseService')}</option>` + DATA.services.map(s => `<option value="${s.id}" ${s.id === state.service ? 'selected' : ''}>${esc(L(s, 'name'))} — ${esc(price(s.price))} · ${s.duration} ${t('min')}</option>`).join('');
+    $('#bService').innerHTML = `<option value="">${t('chooseService')}</option>` + DATA.services.map(s => `<option value="${s.id}" ${s.id === state.service ? 'selected' : ''}>${esc(L(s, 'name'))} · ${s.duration} ${t('min')}</option>`).join('');
     $('#bBarber').innerHTML = `<option value="0">${t('anyBarber')}</option>` + DATA.barbers.map(b => `<option value="${b.id}" ${b.id === state.barber ? 'selected' : ''}>${esc(L(b, 'name'))}</option>`).join('');
   }
   function renderDates() {
@@ -168,7 +168,7 @@
     if (!svc || !state.time) { box.hidden = true; return; }
     const b = DATA.barbers.find(x => x.id === state.barber);
     box.hidden = false;
-    box.innerHTML = `<div><span>${t('sumService')}</span><strong>${esc(L(svc, 'name'))}</strong></div><div><span>${t('sumBarber')}</span><strong>${esc(b ? L(b, 'name') : t('anyBarber'))}</strong></div><div><span>${t('sumWhen')}</span><strong>${fmtDate(state.date)} · ${fmtTime(state.time)}</strong></div><div><span>${t('sumPrice')}</span><strong class="gold">${esc(price(svc.price))}</strong></div>`;
+    box.innerHTML = `<div><span>${t('sumService')}</span><strong>${esc(L(svc, 'name'))}</strong></div><div><span>${t('sumBarber')}</span><strong>${esc(b ? L(b, 'name') : t('anyBarber'))}</strong></div><div><span>${t('sumWhen')}</span><strong>${fmtDate(state.date)} · ${fmtTime(state.time)}</strong></div>`;
     $('.steps').querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i < 3));
   }
   function setErr(field, key) {
@@ -199,7 +199,7 @@
     showConfirm(r, waLink(msg));
   }
   function showConfirm(r, link) {
-    $('#cmDetails').innerHTML = `<div><dt>${t('sumService')}</dt><dd>${esc(r.service)}</dd></div><div><dt>${t('sumBarber')}</dt><dd>${esc(r.barber)}</dd></div><div><dt>${t('sumWhen')}</dt><dd>${fmtDate(r.date)} · ${fmtTime(r.time)}</dd></div><div><dt>${t('sumPrice')}</dt><dd>${esc(r.price)}</dd></div>`;
+    $('#cmDetails').innerHTML = `<div><dt>${t('sumService')}</dt><dd>${esc(r.service)}</dd></div><div><dt>${t('sumBarber')}</dt><dd>${esc(r.barber)}</dd></div><div><dt>${t('sumWhen')}</dt><dd>${fmtDate(r.date)} · ${fmtTime(r.time)}</dd></div>`;
     $('#cmWa').href = link;
     const m = $('#confirmModal'); m.hidden = false; requestAnimationFrame(() => m.classList.add('open')); $('#cmWa').focus();
   }
