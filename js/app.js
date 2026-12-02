@@ -168,7 +168,7 @@
     if (!svc || !state.time) { box.hidden = true; return; }
     const b = DATA.barbers.find(x => x.id === state.barber);
     box.hidden = false;
-    box.innerHTML = `<div><span>${t('sumService')}</span><strong>${esc(L(svc, 'name'))}</strong></div><div><span>${t('sumBarber')}</span><strong>${esc(b ? L(b, 'name') : t('anyBarber'))}</strong></div><div><span>${t('sumWhen')}</span><strong>${fmtDate(state.date)} · ${fmtTime(state.time)}</strong></div>`;
+    box.innerHTML = `<div><span>${t('sumService')}</span><strong>${esc(L(svc, 'name'))}</strong></div><div><span>${t('sumWhen')}</span><strong>${fmtDate(state.date)} · ${fmtTime(state.time)}</strong></div>`;
     $('.steps').querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i < 3));
   }
   function setErr(field, key) {
@@ -199,7 +199,7 @@
     showConfirm(r, waLink(msg));
   }
   function showConfirm(r, link) {
-    $('#cmDetails').innerHTML = `<div><dt>${t('sumService')}</dt><dd>${esc(r.service)}</dd></div><div><dt>${t('sumBarber')}</dt><dd>${esc(r.barber)}</dd></div><div><dt>${t('sumWhen')}</dt><dd>${fmtDate(r.date)} · ${fmtTime(r.time)}</dd></div>`;
+    $('#cmDetails').innerHTML = `<div><dt>${t('sumService')}</dt><dd>${esc(r.service)}</dd></div><div><dt>${t('sumWhen')}</dt><dd>${fmtDate(r.date)} · ${fmtTime(r.time)}</dd></div>`;
     $('#cmWa').href = link;
     const m = $('#confirmModal'); m.hidden = false; requestAnimationFrame(() => m.classList.add('open')); $('#cmWa').focus();
   }
